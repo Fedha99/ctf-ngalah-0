@@ -1,0 +1,4 @@
+/.env
+/private/*
+!/private/admin_credentials.php.example
+/instructor/credentials.txt

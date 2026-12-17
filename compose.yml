@@ -1,0 +1,44 @@
+name: ctf-ngalah
+
+services:
+  web:
+    build: ./target
+    hostname: princesogreat
+    container_name: ctf-ngalah
+    restart: unless-stopped
+    ports:
+      - "${LAB_BIND_IP:-127.0.0.1}:${WEB_PORT:-8080}:80"
+      - "${LAB_BIND_IP:-127.0.0.1}:${SSH_PORT:-2222}:22"
+    volumes:
+      - ./private/admin_credentials.php:/var/www/private/admin_credentials.php:ro
+    secrets:
+      - tono_password
+      - user_flag
+      - root_flag
+    networks:
+      - ctf
+
+  ftp:
+    build: ./ftp
+    restart: unless-stopped
+    environment:
+      FTP_PASV_ADDRESS: ${FTP_PASV_ADDRESS:-127.0.0.1}
+    ports:
+      - "${LAB_BIND_IP:-127.0.0.1}:2121:21"
+      - "${LAB_BIND_IP:-127.0.0.1}:21100-21110:21100-21110"
+    networks:
+      - ctf
+
+networks:
+  ctf:
+    name: ctf-ngalah_ctf
+    driver: bridge
+    internal: true
+
+secrets:
+  tono_password:
+    file: ./private/tono_password
+  user_flag:
+    file: ./private/user_flag
+  root_flag:
+    file: ./private/root_flag

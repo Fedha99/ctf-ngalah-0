@@ -1,0 +1,9 @@
+INTERNAL IT NOTICE / SEC-014
+
+The operations console account is named admin.
+A security audit is required; the current passphrase is weak and should be
+checked against a small, approved classroom wordlist.
+
+The admin form is served from the web target root using HTTP POST. The web
+operations memo lists the submitted field names and response markers.
+Anonymous FTP is read-only. Do not upload or modify files on this service.
